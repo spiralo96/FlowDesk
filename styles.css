@@ -1,0 +1,759 @@
+:root {
+  color-scheme: dark;
+  --bg: #05070b;
+  --bg-2: #0b1220;
+  --panel: rgba(16, 24, 39, 0.82);
+  --panel-strong: rgba(18, 30, 50, 0.94);
+  --line: rgba(144, 169, 206, 0.18);
+  --text: #eef5ff;
+  --muted: #93a4bb;
+  --blue: #2f8cff;
+  --blue-2: #6ec4ff;
+  --green: #34d399;
+  --yellow: #facc15;
+  --red: #fb7185;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+body.light {
+  color-scheme: light;
+  --bg: #eef3f8;
+  --bg-2: #dce9f8;
+  --panel: rgba(255, 255, 255, 0.84);
+  --panel-strong: rgba(255, 255, 255, 0.96);
+  --line: rgba(22, 38, 62, 0.14);
+  --text: #0e1726;
+  --muted: #5c6c82;
+  --shadow: 0 24px 70px rgba(34, 59, 91, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(47, 140, 255, 0.22), transparent 34rem),
+    linear-gradient(135deg, var(--bg), var(--bg-2));
+  color: var(--text);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 18px;
+  border-right: 1px solid var(--line);
+  background: rgba(4, 9, 17, 0.66);
+  backdrop-filter: blur(26px);
+}
+
+body.light .sidebar {
+  background: rgba(246, 250, 255, 0.7);
+}
+
+.profile-block {
+  padding: 10px 12px 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--blue-2);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: 1.75rem;
+  line-height: 1.05;
+}
+
+.goal {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.divider {
+  height: 1px;
+  margin: 4px 12px 18px;
+  background: var(--line);
+}
+
+.nav-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.nav-item:hover {
+  transform: translateY(-1px);
+  background: rgba(47, 140, 255, 0.11);
+  color: var(--text);
+}
+
+.nav-item.active {
+  border-color: rgba(47, 140, 255, 0.42);
+  background: linear-gradient(135deg, rgba(47, 140, 255, 0.24), rgba(110, 196, 255, 0.09));
+  color: var(--text);
+  box-shadow: 0 12px 34px rgba(47, 140, 255, 0.14);
+}
+
+.nav-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--blue-2);
+  font-weight: 900;
+}
+
+.settings-link {
+  margin-top: auto;
+}
+
+.main-panel {
+  min-width: 0;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 3.1rem);
+  line-height: 1;
+}
+
+.status-pill,
+.counter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.section-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.section-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel-block,
+.kanban-column,
+.calendar-shell,
+.contacts-tools {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(24px);
+}
+
+.panel-block {
+  padding: 20px;
+}
+
+.panel-heading,
+.kanban-column header,
+.progress-meta,
+.calendar-toolbar,
+.custom-fields-head,
+.button-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-heading h3,
+.kanban-column h3,
+.calendar-toolbar h3,
+.settings-card h3 {
+  margin: 0;
+}
+
+.notification-list {
+  display: grid;
+  gap: 12px;
+  min-height: 120px;
+  margin-top: 16px;
+}
+
+.notification-list.compact {
+  min-height: 0;
+}
+
+.notice,
+.task-card,
+.contact-row {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+body.light .notice,
+body.light .task-card,
+body.light .contact-row {
+  background: rgba(239, 246, 255, 0.8);
+}
+
+.notice {
+  padding: 14px;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.notice p,
+.task-card p,
+.contact-meta,
+.empty {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.birthday-strip {
+  margin-top: 18px;
+}
+
+.todo-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 18px;
+}
+
+.progress-wrap {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.progress-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  transition: width 220ms ease;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kanban-column {
+  min-height: 62vh;
+  padding: 16px;
+}
+
+.drop-zone {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 48vh;
+  padding-top: 14px;
+}
+
+.drop-zone.drag-over {
+  outline: 2px solid rgba(47, 140, 255, 0.6);
+  outline-offset: 5px;
+  border-radius: 13px;
+}
+
+.task-card {
+  padding: 14px;
+  transition: transform 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(47, 140, 255, 0.45);
+}
+
+.task-card.dragging {
+  opacity: 0.5;
+}
+
+.task-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.task-title {
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+
+.priority-dot {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  margin-top: 5px;
+  border-radius: 999px;
+}
+
+.priority-okay {
+  background: var(--green);
+}
+
+.priority-medium {
+  background: var(--yellow);
+}
+
+.priority-urgent {
+  background: var(--red);
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.calendarView {
+  display: grid;
+}
+
+#calendarView.active {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+}
+
+.calendar-shell {
+  padding: 18px;
+}
+
+.calendar-toolbar {
+  margin-bottom: 18px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.calendar-day {
+  display: grid;
+  min-height: 96px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  text-align: left;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.calendar-day:hover {
+  transform: translateY(-1px);
+  border-color: rgba(47, 140, 255, 0.45);
+}
+
+.calendar-day.muted {
+  opacity: 0.38;
+}
+
+.calendar-day.today {
+  border-color: rgba(110, 196, 255, 0.72);
+}
+
+.calendar-day.selected {
+  background: rgba(47, 140, 255, 0.22);
+}
+
+.event-chip {
+  align-self: end;
+  overflow: hidden;
+  max-width: 100%;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgba(47, 140, 255, 0.22);
+  color: var(--blue-2);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  padding: 12px 13px;
+  outline: none;
+}
+
+body.light input,
+body.light textarea,
+body.light select {
+  background: rgba(246, 250, 255, 0.88);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(47, 140, 255, 0.72);
+  box-shadow: 0 0 0 4px rgba(47, 140, 255, 0.13);
+}
+
+.event-editor,
+.settings-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.primary-btn,
+.ghost-btn,
+.icon-btn,
+.segment {
+  min-height: 42px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  padding: 0 15px;
+  color: var(--text);
+  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.primary-btn {
+  border-color: rgba(47, 140, 255, 0.62);
+  background: linear-gradient(135deg, var(--blue), #1556d6);
+  box-shadow: 0 14px 34px rgba(47, 140, 255, 0.23);
+}
+
+.ghost-btn,
+.icon-btn,
+.segment {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.primary-btn:hover,
+.ghost-btn:hover,
+.icon-btn:hover,
+.segment:hover {
+  transform: translateY(-1px);
+}
+
+.danger {
+  color: var(--red);
+}
+
+.icon-btn {
+  width: 46px;
+  padding: 0;
+  font-size: 1.6rem;
+}
+
+.contacts-layout {
+  display: none;
+}
+
+.contacts-layout.active {
+  display: block;
+}
+
+.contacts-tools {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto auto;
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.contacts-list {
+  display: grid;
+  gap: 10px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+}
+
+.contact-row button {
+  justify-self: end;
+}
+
+.contact-name {
+  margin: 0 0 4px;
+  font-weight: 850;
+}
+
+.contact-detail {
+  display: none;
+}
+
+.contact-detail.active {
+  display: block;
+}
+
+.back-btn {
+  margin-bottom: 16px;
+}
+
+.detail-grid,
+.settings-grid,
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.detail-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.detail-item {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.detail-item span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.settings-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.segment {
+  border-color: transparent;
+}
+
+.segment.active {
+  background: rgba(47, 140, 255, 0.25);
+  border-color: rgba(47, 140, 255, 0.45);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggle-row input {
+  width: 20px;
+  height: 20px;
+}
+
+dialog {
+  width: min(620px, calc(100vw - 28px));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel-strong);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.54);
+  backdrop-filter: blur(8px);
+}
+
+.dialog-card {
+  display: grid;
+  gap: 14px;
+}
+
+.custom-fields {
+  display: grid;
+  gap: 10px;
+}
+
+.custom-field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.tiny-btn {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .settings-link {
+    margin-top: 14px;
+  }
+
+  .section-grid.two,
+  .kanban-board,
+  #calendarView.active,
+  .settings-grid,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kanban-column {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .main-panel {
+    padding: 18px;
+  }
+
+  .topbar,
+  .todo-toolbar,
+  .contacts-tools {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .calendar-day {
+    min-height: 72px;
+    padding: 7px;
+  }
+
+  .contact-row,
+  .custom-field-row {
+    grid-template-columns: 1fr;
+  }
+}

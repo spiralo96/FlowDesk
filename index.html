@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowDesk</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <aside class="sidebar">
+        <div class="profile-block">
+          <p class="eyebrow">Workspace</p>
+          <h1>Hello <span id="sidebarName">User</span></h1>
+          <p id="sidebarGoal" class="goal">To Become Richest!</p>
+        </div>
+        <div class="divider"></div>
+        <nav class="nav-stack" aria-label="Primary">
+          <button class="nav-item active" data-view="notifications" type="button">
+            <span class="nav-icon">!</span>
+            <span>Notification</span>
+          </button>
+          <button class="nav-item" data-view="todo" type="button">
+            <span class="nav-icon">✓</span>
+            <span>To-Do List</span>
+          </button>
+          <button class="nav-item" data-view="calendar" type="button">
+            <span class="nav-icon">□</span>
+            <span>Calendar</span>
+          </button>
+          <button class="nav-item" data-view="contacts" type="button">
+            <span class="nav-icon">@</span>
+            <span>Contacts</span>
+          </button>
+        </nav>
+        <button class="settings-link nav-item" data-view="settings" type="button">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </button>
+      </aside>
+
+      <main class="main-panel">
+        <section class="topbar">
+          <div>
+            <p id="viewKicker" class="eyebrow">Daily Command</p>
+            <h2 id="viewTitle">Notification</h2>
+          </div>
+          <div class="status-pill">
+            <span id="todayText"></span>
+          </div>
+        </section>
+
+        <section id="notificationsView" class="view active">
+          <div class="section-grid two">
+            <article class="panel-block">
+              <div class="panel-heading">
+                <h3>GOTTA DO RN</h3>
+                <span id="urgentCount" class="counter">0</span>
+              </div>
+              <div id="urgentList" class="notification-list"></div>
+            </article>
+            <article class="panel-block">
+              <div class="panel-heading">
+                <h3>COMING...</h3>
+                <span id="comingCount" class="counter">0</span>
+              </div>
+              <div id="comingList" class="notification-list"></div>
+            </article>
+          </div>
+          <article class="panel-block birthday-strip">
+            <div class="panel-heading">
+              <h3>Birthdays</h3>
+              <span id="birthdayCount" class="counter">0</span>
+            </div>
+            <div id="birthdayList" class="notification-list compact"></div>
+          </article>
+        </section>
+
+        <section id="todoView" class="view">
+          <div class="todo-toolbar">
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>Workflow progress</span>
+                <strong id="progressLabel">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+              </div>
+            </div>
+            <button id="newTaskBtn" class="primary-btn" type="button">+ Task</button>
+          </div>
+          <div class="kanban-board">
+            <article class="kanban-column" data-status="todo">
+              <header><h3>To-Do</h3><span id="todoCount">0</span></header>
+              <div class="drop-zone" id="todoTasks"></div>
+            </article>
+            <article class="kanban-column" data-status="process">
+              <header><h3>In-Process</h3><span id="processCount">0</span></header>
+              <div class="drop-zone" id="processTasks"></div>
+            </article>
+            <article class="kanban-column" data-status="done">
+              <header><h3>Done</h3><span id="doneCount">0</span></header>
+              <div class="drop-zone" id="doneTasks"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="calendarView" class="view">
+          <div class="calendar-shell">
+            <div class="calendar-toolbar">
+              <button id="prevMonth" class="icon-btn" type="button" aria-label="Previous month">‹</button>
+              <div>
+                <p class="eyebrow" id="calendarYear"></p>
+                <h3 id="calendarMonth"></h3>
+              </div>
+              <button id="nextMonth" class="icon-btn" type="button" aria-label="Next month">›</button>
+            </div>
+            <div class="calendar-weekdays">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="calendarGrid" class="calendar-grid"></div>
+          </div>
+          <aside class="event-editor panel-block">
+            <h3 id="selectedDateTitle">Select a day</h3>
+            <label>
+              Mark
+              <input id="eventTitleInput" type="text" placeholder="Meeting, bill, deadline..." />
+            </label>
+            <label>
+              Notes
+              <textarea id="eventNoteInput" rows="4" placeholder="Add the details you need later"></textarea>
+            </label>
+            <div class="button-row">
+              <button id="saveEventBtn" class="primary-btn" type="button">Save</button>
+              <button id="deleteEventBtn" class="ghost-btn" type="button">Delete</button>
+            </div>
+          </aside>
+        </section>
+
+        <section id="contactsView" class="view">
+          <div id="contactsListPane" class="contacts-layout active">
+            <div class="contacts-tools">
+              <label class="search-box">
+                <span>Search</span>
+                <input id="contactSearch" type="search" placeholder="Find a contact" />
+              </label>
+              <button id="addContactBtn" class="primary-btn" type="button">+ Contact</button>
+              <button id="deleteSelectedBtn" class="ghost-btn danger" type="button">Delete Selected</button>
+            </div>
+            <div id="contactsList" class="contacts-list"></div>
+          </div>
+          <div id="contactDetailPane" class="contact-detail panel-block">
+            <button id="backToContacts" class="ghost-btn back-btn" type="button">← Back</button>
+            <div id="contactDetailContent"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view">
+          <div class="settings-grid">
+            <article class="panel-block settings-card">
+              <h3>Profile</h3>
+              <label>
+                Set name
+                <input id="settingsName" type="text" />
+              </label>
+              <label>
+                Set goal
+                <input id="settingsGoal" type="text" />
+              </label>
+              <button id="saveSettingsBtn" class="primary-btn" type="button">Save Settings</button>
+            </article>
+            <article class="panel-block settings-card">
+              <h3>Theme</h3>
+              <div class="segmented" role="group" aria-label="Theme">
+                <button id="darkThemeBtn" class="segment active" type="button">Dark</button>
+                <button id="lightThemeBtn" class="segment" type="button">Light</button>
+              </div>
+              <label class="toggle-row">
+                <span>Interface sound</span>
+                <input id="soundToggle" type="checkbox" checked />
+              </label>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="taskDialog">
+      <form method="dialog" class="dialog-card" id="taskForm">
+        <h3>New task</h3>
+        <label>
+          Task
+          <input id="taskTitle" required type="text" placeholder="What needs doing?" />
+        </label>
+        <label>
+          Description
+          <textarea id="taskDescription" rows="4" placeholder="Useful context"></textarea>
+        </label>
+        <label>
+          Importance
+          <select id="taskPriority">
+            <option value="okay">Green - OKAY</option>
+            <option value="medium">Yellow - MEDIUM</option>
+            <option value="urgent">Red - URGENT</option>
+          </select>
+        </label>
+        <div class="button-row">
+          <button class="primary-btn" value="save" type="submit">Create</button>
+          <button class="ghost-btn" value="cancel" formnovalidate type="submit">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="contactDialog">
+      <form method="dialog" class="dialog-card" id="contactForm">
+        <h3 id="contactDialogTitle">Add contact</h3>
+        <input id="editingContactId" type="hidden" />
+        <label>
+          Name
+          <input id="contactName" required type="text" />
+        </label>
+        <label>
+          Description
+          <textarea id="contactDescription" rows="3"></textarea>
+        </label>
+        <div class="form-grid">
+          <label>
+            Email
+            <input id="contactEmail" type="email" />
+          </label>
+          <label>
+            Phone Number
+            <input id="contactPhone" type="tel" />
+          </label>
+          <label>
+            Date Of Birth
+            <input id="contactDob" type="date" />
+          </label>
+        </div>
+        <div class="custom-fields-head">
+          <h4>Custom details</h4>
+          <button id="addCustomFieldBtn" class="ghost-btn" type="button">+ Detail</button>
+        </div>
+        <div id="customFields" class="custom-fields"></div>
+        <div class="button-row">
+          <button class="primary-btn" value="save" type="submit">Save</button>
+          <button class="ghost-btn" value="cancel" formnovalidate type="submit">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
